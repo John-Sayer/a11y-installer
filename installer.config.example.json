@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+
+  "product": {
+    "id": "your-product",
+    "name": "Your Product",
+    "displayName": "Your Product",
+    "version": "1.0.0",
+    "publisher": "Your Name or Organization",
+    "appExe": "app\\YourApp.exe",
+    "processNames": ["YourApp"],
+    "uninstallerName": "Uninstall.exe",
+    "defaultInstallDir": "%LOCALAPPDATA%\\Programs\\YourProduct",
+    "userDataDir": "%LOCALAPPDATA%\\YourProduct",
+    "registryKey": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\your-product",
+    "startMenuFolder": "Your Product",
+    "uninstallShortcutName": "卸载 {ProductName}"
+  },
+
+  "install": {
+    "createStartMenuByDefault": true,
+    "createDesktopByDefault": true,
+    "replaceDirectories": ["app", "help"],
+    "browseSubfolder": "YourProduct",
+    "launch": {
+      "enabled": true,
+      "arguments": "",
+      "waitSeconds": 8
+    }
+  },
+
+  "uninstall": {
+    "preserveFolders": [
+      {
+        "enabled": true,
+        "name": "CustomData",
+        "noteFile": "readme.txt"
+      }
+    ]
+  },
+
+  "shortcuts": {
+    "startMenu": [
+      {
+        "enabled": true,
+        "name": "{ProductName}",
+        "target": "app",
+        "arguments": "",
+        "description": "启动 {ProductName}"
+      },
+      {
+        "enabled": true,
+        "name": "{ProductName} 使用说明",
+        "target": "file",
+        "path": "help\\readme.txt",
+        "arguments": "",
+        "description": "打开使用说明"
+      },
+      {
+        "enabled": true,
+        "name": "{ProductName} 日志文件夹",
+        "target": "folder",
+        "path": "{UserDataDir}\\logs",
+        "arguments": "",
+        "description": "打开日志文件夹"
+      },
+      {
+        "enabled": true,
+        "name": "{ProductName} 故障诊断",
+        "target": "file",
+        "path": "help\\diagnostics.cmd",
+        "arguments": "",
+        "description": "程序打不开时生成诊断报告"
+      },
+      {
+        "enabled": true,
+        "name": "{ProductName} 下载页",
+        "target": "url",
+        "path": "https://example.com/download",
+        "arguments": "",
+        "description": "打开下载页"
+      }
+    ],
+    "desktop": {
+      "enabled": true,
+      "name": "{ProductName}",
+      "target": "app",
+      "arguments": "",
+      "description": "启动 {ProductName}"
+    }
+  },
+
+  "diagnostics": {
+    "command": "help\\diagnostics.cmd",
+    "reportFileName": "diagnostics-report.txt",
+    "shortcutName": "故障诊断",
+    "supportUrl": "https://example.com/support"
+  },
+
+  "links": {
+    "homepage": "https://example.com/",
+    "download": "https://example.com/download",
+    "update": "https://example.com/download",
+    "support": "https://example.com/support"
+  },
+
+  "ui": {
+    "fontFamily": "Microsoft YaHei UI",
+    "fontSize": 10.0
+  },
+
+  "build": {
+    "outputNamePattern": "{name}_{version}_setup.exe"
+  },
+
+  "strings": {
+    "Page.Welcome": "欢迎安装 {ProductName}{VersionText}。\r\n\r\nYour Product 是一个示例程序，用来演示这个安装模板。\r\n\r\n这个向导使用标准 Windows 控件，读屏软件可以逐项朗读；每进入一页，焦点先落在本页说明上。\r\n\r\n安装只放在你自己的用户目录，不需要管理员权限。按回车进入下一步，按 Esc 取消。"
+  }
+}

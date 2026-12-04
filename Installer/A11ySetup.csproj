@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    安装向导：目标 .NET Framework 4.8（Windows 10 2004 及以上和 Windows 11 系统自带），
+    目标机无需另装运行库。构建时需要 .NET Framework 4.8 开发包或参考程序集。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>A11ySetup</AssemblyName>
+    <RootNamespace>A11ySetup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Product>Accessible Installer</Product>
+    <AssemblyTitle>Accessible Installer</AssemblyTitle>
+    <Description>Accessibility-friendly per-user Windows installer wizard</Description>
+    <Company>a11y-installer contributors</Company>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- build_installer.py 用 /p:InstallerConfigFile=... 指定要嵌入的配置；
+         直接构建时优先用仓库根目录的配置，其次用项目目录下的配置。 -->
+    <InstallerConfigFile Condition="'$(InstallerConfigFile)' == '' and Exists('installer.config.json')">installer.config.json</InstallerConfigFile>
+    <InstallerConfigFile Condition="'$(InstallerConfigFile)' == '' and Exists('..\installer.config.json')">..\installer.config.json</InstallerConfigFile>
+    <InstallerConfigFile Condition="'$(InstallerConfigFile)' == ''">installer.config.json</InstallerConfigFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(InstallerConfigFile)')">
+    <EmbeddedResource Include="$(InstallerConfigFile)" LogicalName="installer.config.json" />
+  </ItemGroup>
+</Project>

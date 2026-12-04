@@ -1,0 +1,31 @@
+a11y-installer
+
+Copyright 2026 a11y-installer contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+Third-party components, runtime, and build tools:
+
+- .NET Framework 4.8 and Windows Forms: provided by Microsoft as part of
+  Windows. The target machine needs Windows 10 2004 or later, or Windows 11,
+  which normally include .NET Framework 4.8. The .NET Framework runtime is
+  not included in this repository.
+- .NET SDK, MSBuild, and the Microsoft C# compiler: build-time tools that
+  are not included. They are used under their respective Microsoft license
+  terms.
+- WScript.Shell (Windows Script Host): part of Windows; used through COM to
+  create .lnk shortcuts. Not included.
+- Python 3: used only by build_installer.py at build time. Not included.
+- No third-party libraries, icons, fonts, audio, game assets, or application
+  binaries are included in this repository.
+
+The installer template does not include an application payload. Any program,
+game, documentation, or asset that a user packs into an installer is supplied
+by that user and is not part of this repository. Builders are responsible for
+having the rights to redistribute their payload.
+
+This is a generic template. It is not affiliated with or endorsed by
+Microsoft or any screen reader vendor.
+
+The names of the copyright holders may not be used to endorse or promote
+products derived from this software without specific prior written permission.

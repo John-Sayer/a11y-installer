@@ -1,0 +1,51 @@
+# 构建产物
+bin/
+obj/
+dist/
+out/
+build/
+release/
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.snupkg
+*.zip
+*.7z
+*.msi
+*.sha256
+.a11y-installer.json
+.a11y-installer.config.json
+
+# 本地配置：真实的 product.id、产品名、路径不要提交
+Installer/installer.config.json
+installer.config.json
+
+# 日志、临时目录、发布目录
+*.log
+build.log
+run_*.log
+run_*.sh
+*.reg
+临时/
+stage/
+payload/
+输出/
+发布/
+备份/
+backup/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 本地检查词表（只放在本机，不提交）
+tools/*.local.txt
+
+# 编辑器和系统
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
